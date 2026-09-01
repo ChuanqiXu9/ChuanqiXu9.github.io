@@ -14,7 +14,7 @@ toc: true
 第一个方法称之为 Preload 方法，即让编译器对每个 TU 都先加载 std module 再进行后续编译。这种方法近似于在每个 .cpp 文件开头插入一个 import std;
 第二个方法使用了 Clang 的 Module Map 特性，让编译器自动把 `#include <STL headers>` 替换为 `import std;`
 
-两个方法在 Clang 官方文档中都有更完整的提及。
+两个方法在 [Clang 官方文档](https://clang.llvm.org/docs/StandardCPlusPlusModules.html#tricks-for-using-std-modules-without-changing-your-code) 中都有更完整的提及。
 
 本次实验分别跑了 baseline（Headers）、Preload 和 Module Map 各三遍，然后取中位数。测试时使用 `-j8`。Wall 是并发下的总编译时间。User 是所有线程的
 用户态时间总和。Max RSS 是编译时最大内存消耗量。以下为测试数据：

@@ -15,7 +15,7 @@ The first is the Preload approach. It makes the compiler load the `std` module b
 
 The second approach uses Clang's Module Map feature. It makes the compiler automatically replace `#include <STL headers>` with `import std;`.
 
-Both approaches are covered in more detail in the official Clang documentation.
+Both approaches are covered in more detail in the [official Clang documentation](https://clang.llvm.org/docs/StandardCPlusPlusModules.html#tricks-for-using-std-modules-without-changing-your-code).
 
 For this experiment, I ran the baseline (Headers), Preload, and Module Map builds three times each and used the median result. All tests used `-j8`. Wall is the total build time with parallel compilation. User is the total user-mode CPU time across all threads. Max RSS is the peak memory usage during compilation.
 
