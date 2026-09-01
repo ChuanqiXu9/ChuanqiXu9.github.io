@@ -37,7 +37,6 @@ Compared with the baseline:
 | Wall Change | -11.12 s, -12.06% | -20.66 s, -22.41% |
 | Wall Speedup | 1.137x | 1.289x |
 | User Change | -86.87 s, -13.25% | -158.24 s, -24.13% |
-| Sys Change | -1.49 s, -6.74% | -5.23 s, -23.65% |
 | Max RSS Change | +18.95 MiB, +2.70% | -23.39 MiB, -3.34% |
 
 Compared with Preload, Module Map:
