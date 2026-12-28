@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+
+<div class="archive-list">
+  {% for year in posts_by_year %}
+  <section class="year-block">
+    <h2 class="year-num">{{ year.name }}</h2>
+    <div class="year-items">
+      {% for post in year.items %}
+        {% assign suffix = post.path | slice: -6, 6 %}
+        <article class="post-entry">
+          <div class="post-entry-date">{{ post.date | date: "%m · %d" }}</div>
+          <a class="{% if suffix == '.en.md' %}post-title-en{% else %}post-title-zh{% endif %}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

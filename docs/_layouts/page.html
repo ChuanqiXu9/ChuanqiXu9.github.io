@@ -1,0 +1,14 @@
+---
+layout: default
+---
+
+<article class="article-container">
+  {% if page.title %}
+  <header class="article-header">
+    <h1 class="article-title">{{ page.title | escape }}</h1>
+  </header>
+  {% endif %}
+  <div class="article-content">
+    {{ content }}
+  </div>
+</article>
