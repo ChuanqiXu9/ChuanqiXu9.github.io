@@ -12,6 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  {% endif %}
   {% feed_meta %}
   {% if jekyll.environment == 'production' and site.google_analytics %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
@@ -57,5 +60,53 @@
       </div>
     </footer>
   </div>
+  {% if page.mermaid %}
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var blocks = document.querySelectorAll("div.language-mermaid pre code, pre > code.language-mermaid");
+      var targets = [];
+      blocks.forEach(function (code) {
+        var container = code.closest("div.language-mermaid") || code.closest("pre");
+        if (!container) return;
+        var div = document.createElement("div");
+        div.className = "mermaid";
+        div.textContent = code.textContent;
+        container.replaceWith(div);
+        targets.push(div);
+      });
+      if (targets.length > 0 && window.mermaid) {
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "loose",
+          theme: "base",
+          themeVariables: {
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif",
+            primaryColor: "#F7F5F0",
+            primaryTextColor: "#1A1A18",
+            primaryBorderColor: "#2B4C59",
+            lineColor: "#5C5850",
+            secondaryColor: "#EFECE6",
+            tertiaryColor: "#F7F5F0",
+            clusterBkg: "#F7F5F0",
+            clusterBorder: "#C8C1B4"
+          }
+        });
+        mermaid.run({ nodes: targets });
+      }
+    });
+  </script>
+  {% endif %}
+  {% if page.math %}
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+  {% endif %}
 </body>
 </html>

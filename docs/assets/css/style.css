@@ -324,6 +324,21 @@ body {
   border: 1px solid var(--rule);
 }
 
+.article-content .mermaid {
+  margin: 1.8em 0;
+  padding: 16px;
+  background-color: #F7F5F0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.article-content .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
 /* ---------- Kramdown Auto TOC (#markdown-toc) ---------- */
 #markdown-toc {
   margin: 0 0 2.2em;
